@@ -12,7 +12,7 @@ PAGE FEATURES
 3. Promise certificate: photos, signature, drawing controls, PNG download and sharing.
 4. Birthday celebration: birthday wish and cake-cutting animation.
 
-PHOTO UPLOAD PRIVACY
-Upload buttons let a visitor replace the predefined photo in their own browser. Where supported, replacements are saved in that browser's IndexedDB and restored for the same site origin on that device. They are not uploaded or synchronized and other visitors will continue to see the predefined photos. This site has no backend or cloud storage.
+PHOTO AVAILABILITY
+All predefined photos are included in the assets folder and displayed for every visitor. Photo upload controls have been removed. Ashu Bbu's drawn signature is saved only in the current browser where supported; it is not uploaded or synchronized. This site has no backend or cloud storage.
 
 The certificate PNG is generated in the browser. Web Share shares the PNG where supported. Otherwise, the PNG is downloaded and WhatsApp opens with a message so you can attach it yourself.

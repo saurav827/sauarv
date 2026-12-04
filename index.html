@@ -19,26 +19,19 @@
       <h1>Hey Ashu<br><i>Bbu ❤️</i></h1>
       <p>Some people make the world brighter just by being in it. You are that person for me.</p>
       <img class="cover" id="cover" src="assets/ashu.jpg" alt="Ashu Bbu">
-      <label class="upload">Upload / replace cover photo
-        <input id="coverFile" type="file" accept="image/*" data-image-key="cover-photo" data-target="cover" data-status="coverStatus">
-      </label>
-      <p class="upload-status" id="coverStatus" role="status" aria-live="polite"></p>
       <button type="button" onclick="go(2)">ENTER MY HEART →</button>
     </section>
 
     <section class="page" id="p2">
       <small>CHAPTER 02 · LITTLE MOMENTS</small>
       <h2>Beautiful <i>Memories</i></h2>
-      <p>Add two favourite photos to these memory cards.</p>
+      <p>Two favourite moments, saved as little memories.</p>
       <div class="gallery">
         <article class="memory-card">
           <div class="memory-photo">
             <img id="m1" src="assets/memory-one.jpeg" alt="First memory">
             <div class="photo-placeholder" id="m1Placeholder" hidden><span>♡</span><strong>Your first little moment</strong></div>
           </div>
-          <label class="upload">Upload / replace photo
-            <input id="m1File" type="file" accept="image/*" data-image-key="memory-one" data-target="m1" data-placeholder="m1Placeholder" data-status="memoryStatus">
-          </label>
           <p class="memory-wish"><strong>Every little moment with you becomes a forever memory.</strong><span>Tumhare saath ka har pal, meri sabse pyaari yaad ban jaata hai. ❤️</span></p>
         </article>
         <article class="memory-card">
@@ -46,13 +39,9 @@
             <img id="m2" src="assets/memory-two.jpeg" alt="Second memory">
             <div class="photo-placeholder" id="m2Placeholder" hidden><span>♡</span><strong>Your second little moment</strong></div>
           </div>
-          <label class="upload">Upload / replace photo
-            <input id="m2File" type="file" accept="image/*" data-image-key="memory-two" data-target="m2" data-placeholder="m2Placeholder" data-status="memoryStatus">
-          </label>
           <p class="memory-wish"><strong>My heart feels at home whenever I’m with you.</strong><span>Tum paas ho toh dil ko ghar jaisa sukoon milta hai. 💗</span></p>
         </article>
       </div>
-      <p class="upload-status" id="memoryStatus" role="status" aria-live="polite"></p>
       <nav>
         <button class="ghost" type="button" onclick="go(1)">← BACK</button>
         <button type="button" onclick="go(3)">NEXT →</button>
@@ -67,7 +56,7 @@
         <small>A LITTLE PROMISE CERTIFICATE</small>
         <h2>For Ashu Bbu</h2>
         <p>I, <b>Saurav</b>, promise to keep choosing kindness, honesty, respect and laughter. May we encourage each other, celebrate little wins and make beautiful memories.</p>
-        <p>This is a sweet keepsake, not a legal contract. Add photos or signatures if you like; everything is optional. 💗</p>
+        <p>This is a sweet keepsake, not a legal contract. The original photos are included; Ashu Bbu’s drawn signature is optional. 💗</p>
 
         <div class="bond-photos">
           <div class="bond-photo-slot">
@@ -76,9 +65,6 @@
               <img id="bondSauravPhoto" src="assets/bond-saurav.jpg" alt="Saurav">
               <div class="photo-placeholder" id="bondSauravPlaceholder" hidden><span>♡</span><strong>Saurav’s photo</strong></div>
             </div>
-            <label class="upload">Upload / replace photo
-              <input id="bondSauravPhotoFile" type="file" accept="image/*" data-image-key="bond-saurav-photo" data-target="bondSauravPhoto" data-placeholder="bondSauravPlaceholder" data-status="bondStatus" data-bond-change>
-            </label>
           </div>
           <div class="bond-photo-slot">
             <span>ASHU BBU</span>
@@ -86,9 +72,6 @@
               <img id="bondAshuPhoto" src="assets/bond-ashu.jpeg" alt="Ashu Bbu">
               <div class="photo-placeholder" id="bondAshuPlaceholder" hidden><span>♡</span><strong>Ashu Bbu’s photo</strong></div>
             </div>
-            <label class="upload">Upload / replace photo
-              <input id="bondAshuPhotoFile" type="file" accept="image/*" data-image-key="bond-ashu-photo" data-target="bondAshuPhoto" data-placeholder="bondAshuPlaceholder" data-status="bondStatus" data-bond-change>
-            </label>
           </div>
         </div>
 
@@ -99,9 +82,6 @@
               <img id="sauravSignature" class="signature-mark" src="assets/saurav-signature.jpeg" alt="Saurav's signature">
               <span id="sauravSignatureEmpty" class="signature-empty" hidden>Add Saurav’s signature (optional)</span>
             </div>
-            <label class="upload sig-upload">Upload / replace signature
-              <input id="sauravSignatureFile" type="file" accept="image/*" data-image-key="saurav-signature" data-target="sauravSignature" data-placeholder="sauravSignatureEmpty" data-status="bondStatus" data-bond-change>
-            </label>
           </div>
           <div class="sig-column">
             <span>ASHU BBU'S SIGNATURE</span>
@@ -112,7 +92,7 @@
             </div>
           </div>
         </div>
-        <p id="bondStatus" class="bond-status" role="status" aria-live="polite">Photos and signatures are optional. Confirm whenever your certificate is ready.</p>
+        <p id="bondStatus" class="bond-status" role="status" aria-live="polite">Original photos and Saurav’s signature are included. Draw Ashu Bbu’s signature if you wish, then confirm the certificate.</p>
         <div class="bond-actions">
           <button id="confirmSig" type="button">CONFIRM CERTIFICATE</button>
           <button id="downloadBond" type="button" disabled>DOWNLOAD PNG</button>
@@ -146,6 +126,6 @@
   </main>
   <footer>MADE WITH ❤️ BY SAURAV · JUST FOR ASHU BBU</footer>
   <div id="fx" aria-hidden="true"></div>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

@@ -15,7 +15,6 @@ const databaseName = 'ashu-bbu-birthday';
 const databaseVersion = 1;
 const storeName = 'local-files';
 const databasePromise = openLocalDatabase();
-const localObjectUrls = new Map();
 const storageStatus = document.getElementById('storageStatus');
 const bondStatus = document.getElementById('bondStatus');
 const signatureCanvas = document.getElementById('sig2');
@@ -31,15 +30,6 @@ let activePointerId = null;
 let certificateConfirmed = false;
 let localFilesRestored = false;
 let localFilesReady = Promise.resolve();
-
-const imageSlots = [
-  { key: 'cover-photo', imageId: 'cover', statusId: 'coverStatus' },
-  { key: 'memory-one', imageId: 'm1', placeholderId: 'm1Placeholder', statusId: 'memoryStatus' },
-  { key: 'memory-two', imageId: 'm2', placeholderId: 'm2Placeholder', statusId: 'memoryStatus' },
-  { key: 'bond-saurav-photo', imageId: 'bondSauravPhoto', placeholderId: 'bondSauravPlaceholder', statusId: 'bondStatus', affectsCertificate: true },
-  { key: 'bond-ashu-photo', imageId: 'bondAshuPhoto', placeholderId: 'bondAshuPlaceholder', statusId: 'bondStatus', affectsCertificate: true },
-  { key: 'saurav-signature', imageId: 'sauravSignature', placeholderId: 'sauravSignatureEmpty', statusId: 'bondStatus', affectsCertificate: true }
-];
 
 function openLocalDatabase() {
   return new Promise((resolve, reject) => {
@@ -88,30 +78,8 @@ function showStatus(elementId, message) {
 }
 
 function showStorageFallback(message) {
-  storageStatus.textContent = message + ' Uploads can be used in this visit, but browser storage is unavailable and nothing is synced to a cloud.';
+  storageStatus.textContent = message + ' Your drawn signature can be used for this visit, but nothing is synced to a cloud.';
   storageStatus.hidden = false;
-}
-
-function setImagePreview(slot, blob) {
-  const image = document.getElementById(slot.imageId);
-  const placeholder = slot.placeholderId ? document.getElementById(slot.placeholderId) : null;
-  const previousUrl = localObjectUrls.get(slot.key);
-  const url = URL.createObjectURL(blob);
-
-  image.onerror = () => {
-    image.hidden = true;
-    if (placeholder) placeholder.hidden = false;
-    showStatus(slot.statusId, 'This image could not be displayed. Try another image.');
-  };
-  image.onload = () => {
-    image.hidden = false;
-    if (placeholder) placeholder.hidden = true;
-  };
-  image.src = url;
-  localObjectUrls.set(slot.key, url);
-  image.hidden = false;
-  if (placeholder) placeholder.hidden = true;
-  if (previousUrl) URL.revokeObjectURL(previousUrl);
 }
 
 function markCertificateChanged(message) {
@@ -122,37 +90,6 @@ function markCertificateChanged(message) {
   document.getElementById('sig2').classList.remove('confirmed');
   showStatus('bondStatus', message || 'Certificate updated. Confirm when it is ready to download or share.');
 }
-
-document.querySelectorAll('input[data-image-key]').forEach(input => {
-  input.addEventListener('change', async event => {
-    const file = event.target.files[0];
-    if (!file) return;
-    const slot = imageSlots.find(item => item.key === input.dataset.imageKey);
-    if (!slot) return;
-    if (!file.type.startsWith('image/')) {
-      showStatus(slot.statusId, 'Please choose an image file.');
-      input.value = '';
-      return;
-    }
-
-    await localFilesReady;
-    setImagePreview(slot, file);
-    if (slot.affectsCertificate) markCertificateChanged('Certificate updated. Confirm again when you are ready to export it.');
-    try {
-      await writeLocalValue(slot.key, file, file.name);
-      if (slot.affectsCertificate) {
-        showStatus(slot.statusId, 'Photo/signature saved only in this browser. Other visitors will not see this replacement.');
-      } else {
-        showStatus(slot.statusId, 'Image saved only in this browser. Other visitors will still see the included photo.');
-      }
-    } catch (error) {
-      showStorageFallback(error.message);
-      showStatus(slot.statusId, 'Image loaded for this visit only; it could not be saved in this browser.');
-    } finally {
-      input.value = '';
-    }
-  });
-});
 
 function signaturePoint(event) {
   const bounds = signatureCanvas.getBoundingClientRect();
@@ -550,34 +487,9 @@ function celebrate() {
 
 document.getElementById('cutCake').addEventListener('click', celebrate);
 
-function dataUrlToBlob(dataUrl) {
-  const parts = dataUrl.split(',');
-  if (parts.length !== 2) throw new Error('Saved signature data is invalid.');
-  const mimeType = parts[0].match(/data:(.*?);base64/);
-  if (!mimeType) throw new Error('Saved signature data is invalid.');
-  const bytes = atob(parts[1]);
-  const array = new Uint8Array(bytes.length);
-  for (let index = 0; index < bytes.length; index++) array[index] = bytes.charCodeAt(index);
-  return new Blob([array], { type: mimeType[1] });
-}
-
-function readLegacySignature() {
-  try {
-    const savedSignature = localStorage.getItem('ashu-bbu-saurav-signature');
-    return savedSignature && savedSignature.startsWith('data:image/') ? savedSignature : null;
-  } catch (error) {
-    return null;
-  }
-}
-
 async function restoreLocalFiles() {
   try {
     await databasePromise;
-    for (const slot of imageSlots) {
-      const blob = await readLocalValue(slot.key);
-      if (blob instanceof Blob) setImagePreview(slot, blob);
-    }
-
     const strokes = await readLocalValue('ashu-signature-strokes');
     if (typeof strokes === 'string') {
       const parsedStrokes = JSON.parse(strokes);
@@ -595,36 +507,9 @@ async function restoreLocalFiles() {
     }
   } catch (error) {
     showStorageFallback(error.message);
-    const oldSignature = readLegacySignature();
-    if (oldSignature) {
-      try {
-        const slot = imageSlots.find(item => item.key === 'saurav-signature');
-        setImagePreview(slot, dataUrlToBlob(oldSignature));
-      } catch (legacyError) {
-        showStatus('bondStatus', 'Saved signature could not be restored. Upload it again if needed.');
-      }
-    }
-    return;
-  }
-
-  try {
-    const signatureSaved = await readLocalValue('saurav-signature');
-    if (!(signatureSaved instanceof Blob)) {
-      const oldSignature = readLegacySignature();
-      if (oldSignature) {
-        const blob = dataUrlToBlob(oldSignature);
-        const slot = imageSlots.find(item => item.key === 'saurav-signature');
-        setImagePreview(slot, blob);
-        await writeLocalValue('saurav-signature', blob, 'saurav-signature.png');
-      }
-    }
-  } catch (error) {
-    showStorageFallback('Could not read the saved signature.');
   }
 }
 
-localFilesReady = restoreLocalFiles()
-  .catch(error => showStorageFallback(error.message))
-  .then(() => {
-    localFilesRestored = true;
-  });
+localFilesReady = restoreLocalFiles().then(() => {
+  localFilesRestored = true;
+});

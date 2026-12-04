@@ -141,13 +141,13 @@ document.querySelectorAll('input[data-image-key]').forEach(input => {
     try {
       await writeLocalValue(slot.key, file, file.name);
       if (slot.affectsCertificate) {
-        showStatus(slot.statusId, 'Photo/signature saved on this device. Confirm again when the certificate is ready.');
+        showStatus(slot.statusId, 'Photo/signature saved only in this browser. Other visitors will not see this replacement.');
       } else {
-        showStatus(slot.statusId, 'Image saved on this device. You can replace it any time.');
+        showStatus(slot.statusId, 'Image saved only in this browser. Other visitors will still see the included photo.');
       }
     } catch (error) {
       showStorageFallback(error.message);
-      showStatus(slot.statusId, 'Image loaded for this visit, but could not be saved locally.');
+      showStatus(slot.statusId, 'Image loaded for this visit only; it could not be saved in this browser.');
     } finally {
       input.value = '';
     }

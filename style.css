@@ -92,8 +92,7 @@
 #p2 .memory-photo img{
   width:100%;
   height:100%;
-  object-fit:cover;
-  object-position:center 28%;
+  object-fit:contain;
 }
 #p2 .memory-card>.upload{margin:10px 0 4px}
 @media(max-width:520px){
